@@ -37,9 +37,7 @@
         "spark_data:/var/lib/bytebin/content:rw"
         "spark_db:/var/lib/bytebin/db:rw"
       ];
-      ports = [
-        "23380:8080/tcp"
-      ];
+      ports = ["23380:8080/tcp"];
       log-driver = "journald";
       extraOptions = [
         "--network-alias=bytebin"

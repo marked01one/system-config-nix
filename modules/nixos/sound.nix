@@ -16,4 +16,32 @@
       jack.enable = true;
     };
   };
+
+  flake.homeModules.pipewire-dual-output = {...}: {
+    services.pipewire.clientConfigs = {
+      "90-combine-sink" = {
+        "context.modules" = [
+          {
+            name = "libpipewire-module-combine-stream";
+            args = {
+              "combine.mode" = "sink";
+              "node.name" = "combine_sink";
+              "node.description" = "Combined Stream Output";
+              "combine.latency-compensate" = true;
+              "combine.props"."audio-position" = ["FL" "FR"];
+              "stream.rules" = [
+                {
+                  matches = [
+                    {"node.name" = "~alsa_output.*";}
+                    {"node.name" = "~alsa_output.*";}
+                  ];
+                  actions."create-stream" = {};
+                }
+              ];
+            };
+          }
+        ];
+      };
+    };
+  };
 }

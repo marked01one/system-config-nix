@@ -30,14 +30,24 @@
             args = {
               "combine.mode" = "sink";
               "node.name" = "combine_sink";
-              "node.description" = "Combined Stream Output";
+              "node.description" = "Bluetooth + USB Headphone";
               "combine.latency-compensate" = true;
-              "combine.props"."audio-position" = ["FL" "FR"];
+              "combine.props" = {
+                "audio-position" = ["FL" "FR"];
+                "priority.session" = 2000;
+                "priority.driver" = 2000;
+              };
               "stream.rules" = [
                 {
                   matches = [
-                    {"node.name" = "~alsa_output.*";}
-                    {"node.name" = "~alsa_output.*";}
+                    {
+                      "media.class" = "Audio/Sink";
+                      "node.name" = "~alsa_output.usb-.*";
+                    }
+                    {
+                      "media.class" = "Audio/Sink";
+                      "node.name" = "~bluez_output.*";
+                    }
                   ];
                   actions."create-stream" = {};
                 }
@@ -45,6 +55,12 @@
             };
           }
         ];
+      };
+
+      services.pipewire.wireplumber.extraConfig."11-bluetooth-policy" = {
+        "wireplumber.settings" = {
+          "bluetooth.autoswitch-to-headset-profile" = false;
+        };
       };
     };
   };

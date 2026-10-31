@@ -38,6 +38,7 @@
       neovim
       compose2nix
       fwupd
+      sound
 
       # Programming languages
       python

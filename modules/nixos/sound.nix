@@ -1,5 +1,9 @@
-{...}: {
+{self, ...}: {
   flake.nixosModules.sound = {...}: {
+    imports = with self.nixosModules; [
+      pipewire-dual-output
+    ];
+
     # Enable bluetooth and bluetooth services
     hardware.bluetooth.enable = true;
     services.blueman.enable = true;
@@ -17,8 +21,8 @@
     };
   };
 
-  flake.homeModules.pipewire-dual-output = {...}: {
-    services.pipewire.clientConfigs = {
+  flake.nixosModules.pipewire-dual-output = {...}: {
+    services.pipewire.extraConfig.pipewire = {
       "90-combine-sink" = {
         "context.modules" = [
           {

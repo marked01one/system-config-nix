@@ -10,7 +10,11 @@
       #     });
       #   })
 
-      pkgs.prismlauncher
+      (pkgs.prismlauncher.override {
+        additionalLibs = [pkgs.libGL pkgs.libglvnd];
+        # Use this if you want native Wayland instead of XWayland:
+        glfw3-minecraft = pkgs.glfw3-minecraft; # or glfw-wayland-minecraft
+      })
     ];
   };
 
